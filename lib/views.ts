@@ -17,7 +17,7 @@ export async function recordView(id: string) {
   await Promise.all([s.expire(today, 8 * 86400), s.expire(total, 2 * 86400)]);
 }
 
-/** Hourly: move counts into Postgres and rebuild the rolling 7-day ranking from daily buckets. */
+/** On a schedule (vercel.json), at least every 8 days: move counts into Postgres and rebuild the rolling 7-day ranking from daily buckets. */
 export async function syncViews() {
   const s = store();
   let synced = 0;

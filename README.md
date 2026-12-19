@@ -61,7 +61,7 @@ Free AI tiers may use what you send to improve their models. Check the terms if 
 4. Under Settings, Domains, add both `yourdomain.com` and `admin.yourdomain.com` to the **same** project.
 5. Deploy: `vercel --prod`
 
-**Scheduled jobs need Vercel Pro.** `vercel.json` publishes scheduled articles every 15 minutes and saves view counts hourly. The Hobby plan allows one run a day per job and rejects a deployment that asks for more. To try the site on Hobby, change both schedules to a daily one such as `0 3 * * *`.
+**Scheduled jobs run once a day**, because Vercel's free Hobby plan rejects anything more frequent. Scheduled articles go live between 5 and 6 am Pakistan time, and view counts are saved just after midnight. **Publish** always works at once. On Vercel Pro, open `vercel.json` and set `/api/cron/publish` to `*/15 * * * *` and `/api/cron/sync-views` to `0 * * * *`.
 
 ## 5. Turn on AdSense
 

@@ -185,7 +185,10 @@ export function Editor({ article, categories }: { article: Article | null; categ
           </label>
           <label className="block">Web address<input className="field mt-1" value={form.slug} placeholder="from the English title" onChange={(e) => { setSlugTouched(true); edit({ slug: e.target.value }); }} onBlur={(e) => e.target.value !== slugify(e.target.value) && edit({ slug: slugify(e.target.value) })} /></label>
           <label className="block">Tags, separated by commas<input className="field mt-1" dir="auto" value={form.tags} onChange={(e) => edit({ tags: e.target.value })} /></label>
-          <label className="block">Publish time, in your time zone<input type="datetime-local" className="field mt-1" value={form.publishAt} onChange={(e) => edit({ publishAt: e.target.value })} /></label>
+          <div>
+            <label className="block">Publish time, in your time zone<input type="datetime-local" className="field mt-1" aria-describedby="publish-time-help" value={form.publishAt} onChange={(e) => edit({ publishAt: e.target.value })} /></label>
+            <p id="publish-time-help" className="mt-1 text-sm text-muted">Goes live at the first automatic check after this time. On Vercel&rsquo;s free plan that is once a day, early in the morning.</p>
+          </div>
         </div>
         <div className="mt-5 grid gap-5 md:grid-cols-2">
           <ImageDrop label={form.coverImageUrl ? "Drop or choose a different cover image" : "Drop a cover image here, or click to choose one"} onUploaded={(url) => edit({ coverImageUrl: url, coverAlt: "" })} />

@@ -19,7 +19,7 @@
 - **Database driver.** `pg`, which works with Neon's pooled address and any other PostgreSQL, so tests run against the same code as production.
 - **Local database.** `npm run db:local` uses the `embedded-postgres` package.
 - **Extra columns and keys.** `comments.translation` caches a comment's translation. Blocked visitors are kept in `settings` under `bannedIpHashes`.
-- **Popular posts.** Each day has its own sorted set. The hourly job merges the last seven into `views:7d`, so old views really drop out. Quiet sites are topped up with all-time views.
+- **Popular posts.** Each day has its own sorted set. The scheduled job merges the last seven into `views:7d`, so old views really drop out. Quiet sites are topped up with all-time views.
 - **Sign-in checks live in `authorize()`**, not in the form's action, because Auth.js also accepts sign-ins over HTTP.
 - **Unknown addresses and private addresses get the same 404** on the public host.
 - **Blocked visitors and honeypot hits** get the normal "received" answer, so they have no reason to try another way.
@@ -39,6 +39,7 @@
 - **Cloudflare's robot check on comments** loads only when a reader starts on the comment form.
 - **Lighthouse (phone, article pages, local build).** Accessibility, best practices and SEO 100. Performance 98 with a throttled connection (`--throttling-method=devtools`); Lighthouse's default simulated estimate gives 94 in English and about 83 in Urdu, mostly because of the 120 KB Urdu font.
 - **Groq model** is `openai/gpt-oss-120b`, because Groq has retired `llama-3.3-70b-versatile`. Translation parts are sent one at a time and wait out short rate limits, to suit free accounts.
+- **Scheduled jobs run once a day**, not every 15 minutes and every hour as in the spec, so the site can start on Vercel's free plan. README says how to change this on Pro.
 - **IndexNow** (marked optional) is not included.
 - **`postcss` is pinned** through `overrides`, because the version Next.js 15 asks for has known vulnerabilities.
 
