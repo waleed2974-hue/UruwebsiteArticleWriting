@@ -1,0 +1,92 @@
+@import "tailwindcss" source(none);
+@source "../../components/{ui,reader,ads,comments}/**/*.tsx";
+@source "./**/*.tsx";
+@import "../base.css";
+
+/* One weight for Urdu: calligraphers mark importance by size, and the bold file is as large as the regular one. */
+/* Nastaliq letters are small for their point size and need taller lines, so Urdu has its own steps. */
+:lang(ur) { --text-sm: 1.0625rem; --text-sm--line-height: 1.9; --text-base: 1.1875rem; --text-base--line-height: 2; --text-lg: 1.375rem; --text-lg--line-height: 2; --text-xl: 1.5rem; --text-xl--line-height: 1.9; --text-2xl: 1.75rem; --text-2xl--line-height: 1.8; --font-weight-medium: 400; --font-weight-semibold: 400; --font-weight-bold: 400; }
+:lang(en) { --text-sm: 0.875rem; --text-sm--line-height: 1.43; --text-base: 1rem; --text-base--line-height: 1.5; --text-lg: 1.125rem; --text-lg--line-height: 1.55; --text-xl: 1.25rem; --text-xl--line-height: 1.4; --text-2xl: 1.5rem; --text-2xl--line-height: 1.33; --font-weight-medium: 500; --font-weight-semibold: 600; --font-weight-bold: 700; }
+@layer base {
+  body:lang(ur), body [lang="ur"] { font-size: 1.1875rem; }
+  body:lang(ur) [lang="en"] { font-size: 1rem; }
+}
+
+html[data-theme="sepia"] { --bg: #f2e6cc; --surface: #e7d7b5; --ink: #35260f; --muted: #5f4b2b; --accent: #7a3410; --line: #c9b48a; --mark: #f5c45e; --on-mark: #35260f; --hero: #5a3417; --nuqta: #9a6400; }
+html[data-theme="dark"] { --bg: #141b2d; --surface: #202b44; --ink: #e6ebf5; --muted: #aebad1; --accent: #a5bffc; --on-accent: #141b2d; --line: #445273; --mark: #6b5200; --on-mark: #ffffff; --hero: #1d316b; --nuqta: #f2b632; --danger: #ff9aa5; color-scheme: dark; }
+html[data-theme="hc-yellow"] { --bg: #000; --surface: #000; --ink: #ff0; --muted: #ff0; --accent: #ff0; --on-accent: #000; --line: #ff0; --mark: #ff0; --on-mark: #000; --hero: #000; --hero-ink: #ff0; --nuqta: #ff0; --hero-nuqta: #ff0; --danger: #ff0; color-scheme: dark; }
+html[data-theme="hc-white"] { --bg: #fff; --surface: #fff; --ink: #000; --muted: #000; --accent: #000; --on-accent: #fff; --line: #000; --mark: #000; --on-mark: #fff; --hero: #000; --hero-ink: #fff; --nuqta: #000; --hero-nuqta: #fff; --danger: #000; }
+html[data-theme^="hc"] .prose a { text-decoration-thickness: 2px; }
+
+html[data-font="atkinson"] { --read-font: "Atkinson Hyperlegible", var(--latin); --read-font-ur: "Atkinson Hyperlegible", var(--nastaliq); }
+html[data-font="dyslexic"] { --read-font: "OpenDyslexic", var(--latin); --read-font-ur: "OpenDyslexic", var(--nastaliq); }
+html[data-font="system"] { --read-font: system-ui, sans-serif; --read-font-ur: system-ui, "Segoe UI", Tahoma, sans-serif; }
+@font-face { font-family: "Atkinson Hyperlegible"; src: url("/fonts/AtkinsonHyperlegible.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Atkinson Hyperlegible"; src: url("/fonts/AtkinsonHyperlegible-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "OpenDyslexic"; src: url("/fonts/OpenDyslexic.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "OpenDyslexic"; src: url("/fonts/OpenDyslexic-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+
+html:lang(en)[data-line="compact"] { --reader-line: 1.45; }
+html:lang(en)[data-line="relaxed"] { --reader-line: 2; }
+html:lang(en)[data-line="extra"] { --reader-line: 2.4; }
+html:lang(ur)[data-line="compact"] { --reader-line: 1.95; }
+html:lang(ur)[data-line="relaxed"] { --reader-line: 2.6; }
+html:lang(ur)[data-line="extra"] { --reader-line: 3; }
+
+/* Letter spacing would break the joins between Urdu letters, so Urdu gets word spacing only. */
+html[data-spacing="wide"] .prose { word-spacing: 0.16em; }
+html[data-spacing="wider"] .prose { word-spacing: 0.32em; }
+html[data-spacing="wide"] .prose[lang="en"] { letter-spacing: 0.04em; }
+html[data-spacing="wider"] .prose[lang="en"] { letter-spacing: 0.1em; }
+
+html { --measure: 72ch; }
+html[data-width="narrow"] { --measure: 55ch; }
+html[data-width="wide"] { --measure: 90ch; }
+html[data-align="justify"] .prose :is(p, li) { text-align: justify; }
+html[data-underline="on"] a { text-decoration: underline; text-underline-offset: 0.2em; }
+html[data-cursor="on"], html[data-cursor="on"] * { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 24 24'%3E%3Cpath d='M4 2l15 12-6.5.8L9 21z' fill='black' stroke='white' stroke-width='1.5'/%3E%3C/svg%3E") 8 4, auto !important; }
+html[data-motion="on"] *, html[data-motion="on"] *::before { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+@media (prefers-reduced-motion: reduce) { html:not([data-motion="off"]) * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+
+/* Reader grid. Logical columns, so Urdu mirrors by itself. */
+.reader-grid { display: grid; gap: 2.5rem 2rem; max-width: 96rem; margin-inline: auto; padding-inline: 1rem; grid-template-columns: minmax(0, 1fr); }
+.reader-grid .column { width: 100%; max-width: var(--measure-px, 46rem); margin-inline: auto; }
+.prose, .reader-head { max-width: var(--measure); margin-inline: auto; }
+.reader-head { font-size: var(--reader-size, 1.1875rem); }
+.rail-ads, .rail-only-tablet, .rail-only-wide { display: none; }
+@media (min-width: 48rem) {
+  .reader-grid { grid-template-columns: minmax(0, 1fr) 18.75rem; padding-inline: 1.5rem; }
+  .rail-only-tablet { display: block; }
+  .rail-only-wide { display: block; }
+  .prose { padding-inline: 3rem; max-width: calc(var(--measure) + 6rem); }
+}
+@media (min-width: 80rem) {
+  .reader-grid.with-ads { grid-template-columns: 10rem minmax(0, 1fr) 18.75rem; }
+  .with-ads .rail-ads { display: block; }
+  .rail-only-tablet { display: none; }
+}
+.rail-ads > *, .rail-sticky { position: sticky; top: 5.5rem; }
+
+.block { position: relative; scroll-margin-block: 6rem; }
+.block-play { position: absolute; inset-block-start: -0.35rem; inset-inline-start: -3rem; width: 2.75rem; height: 2.75rem; display: none; align-items: center; justify-content: center; color: var(--muted); border-radius: 50%; }
+.block-play svg { width: 0.85rem; height: 0.85rem; }
+[dir="rtl"] .block-play svg { transform: scaleX(-1); }
+.block-play:hover { color: var(--on-accent); background: var(--accent); }
+@media (min-width: 48rem) { .block-play { display: flex; } }
+/* On phones the gutter opens only while listening, so text keeps the full width. */
+@media (max-width: 47.99rem) {
+  html[data-listening="on"] .prose { padding-inline-start: 2.9rem; }
+  html[data-listening="on"] .block-play { display: flex; inset-inline-start: -2.9rem; }
+}
+.block[data-reading] > .block-content { background: color-mix(in srgb, var(--mark) 45%, transparent); box-shadow: 0 0 0 0.4rem color-mix(in srgb, var(--mark) 45%, transparent); }
+html[data-theme^="hc"] .block[data-reading] > .block-content { background: none; box-shadow: none; outline: 3px solid var(--ink); outline-offset: 0.4rem; }
+::highlight(spoken) { background-color: var(--mark); color: var(--on-mark); }
+::highlight(lookup) { background-color: var(--mark); color: var(--on-mark); }
+
+html[data-focus="on"] body:has([data-article]) :is(.site-header, .site-footer, .rail-ads, .rail-end, .ad-below, .comments) { display: none; }
+html[data-focus="on"] body:has([data-article]) .reader-grid { grid-template-columns: minmax(0, 1fr); }
+html[data-focus="on"] .prose .block { opacity: 0.3; transition: opacity 0.2s; }
+html[data-focus="on"] .prose .block:is([data-current], [data-reading], :focus-within) { opacity: 1; }
+body:has([data-article]) .header-tools { display: none; }
+
+.ruler { position: fixed; inset-inline: 0; height: 3rem; margin-top: -1.5rem; pointer-events: none; z-index: 20; background: color-mix(in srgb, var(--mark) 30%, transparent); border-block: 2px solid var(--nuqta); }

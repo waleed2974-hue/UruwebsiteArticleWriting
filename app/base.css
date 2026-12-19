@@ -1,0 +1,73 @@
+@font-face { font-family: "Literata"; src: url("/fonts/Literata.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: "Literata"; src: url("/fonts/Literata-Italic.woff2") format("woff2"); font-weight: 200 900; font-style: italic; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("/fonts/Inter.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: "Noto Nastaliq Urdu"; src: url("/fonts/NotoNastaliqUrdu-Full.woff2") format("woff2"); font-weight: 400 700; font-display: swap; unicode-range: U+0750-077F, U+0870-088E, U+0890-0891, U+0898-08FF, U+204F, U+2E41, U+FB50-FDEF, U+FE70-FEFC; }
+@font-face { font-family: "Noto Nastaliq Urdu"; src: url("/fonts/NotoNastaliqUrdu.woff2") format("woff2"); font-weight: 400; font-display: swap; unicode-range: U+0600-06FF, U+200C-200F, U+2010-2011, U+FDF0-FDFD; }
+@font-face { font-family: "Noto Nastaliq Urdu"; src: url("/fonts/NotoNastaliqUrdu-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; unicode-range: U+0600-06FF, U+200C-200F, U+2010-2011, U+FDF0-FDFD; }
+/* System fonts scaled to the size of the web fonts, so text does not move when those arrive. */
+@font-face { font-family: "Inter Fallback"; src: local("Arial"); size-adjust: 107.46%; ascent-override: 90.15%; descent-override: 22.45%; line-gap-override: 0%; }
+@font-face { font-family: "Literata Fallback"; src: local("Georgia"); size-adjust: 108.48%; ascent-override: 108.5%; descent-override: 28.39%; line-gap-override: 0%; }
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-line: var(--line);
+  --color-mark: var(--mark);
+  --color-hero: var(--hero);
+  --color-hero-ink: var(--hero-ink);
+  --color-nuqta: var(--nuqta);
+  --color-danger: var(--danger);
+  --font-ui: var(--ui-font);
+  --font-read: var(--read-font);
+}
+
+/* Colours of Lahore's glazed tiles: cobalt, turquoise and mustard on cool white. */
+:root {
+  --bg: #fbfcfd; --surface: #eaf0f5; --ink: #17213a; --muted: #4b5772; --accent: #1b3f9c; --on-accent: #ffffff;
+  --line: #c3cedb; --mark: #ffe08a; --on-mark: #17213a; --hero: #1b3a8c; --hero-ink: #ffffff; --nuqta: #c98a00; --hero-nuqta: #f2b632; --danger: #a81c2d;
+  --latin: "Literata", "Literata Fallback", Georgia, serif;
+  --nastaliq: "Jameel Noori Nastaleeq", "Noto Nastaliq Urdu", "Literata", "Literata Fallback", serif;
+  --ui-font: "Inter", "Jameel Noori Nastaleeq", "Noto Nastaliq Urdu", "Inter Fallback", system-ui, sans-serif;
+  --read-font: var(--latin);
+  color-scheme: light;
+}
+
+@layer base {
+  html { background: var(--bg); color: var(--ink); -webkit-text-size-adjust: 100%; }
+  body { font-family: var(--ui-font); line-height: 1.5; min-height: 100dvh; }
+  button, select, input[type="checkbox"], label[for] { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+  h1, h2, h3 { text-wrap: balance; }
+  [lang="ur"] { font-family: var(--nastaliq); line-height: 2; }
+  [lang="en"] { line-height: 1.5; }
+  ::selection { background: var(--mark); color: var(--on-mark); }
+}
+
+/* Article text, shared by the public reader and the editor preview. */
+.prose { font-family: var(--read-font); font-size: var(--reader-size, 1.1875rem); line-height: var(--reader-line, 1.7); overflow-wrap: break-word; }
+.prose[lang="ur"] { font-family: var(--read-font-ur, var(--nastaliq)); font-size: var(--reader-size, 1.375rem); line-height: var(--reader-line, 2.2); }
+.prose p, .prose ul, .prose ol, .prose blockquote, .prose pre, .prose figure, .prose hr { margin-block: 0 1.1em; }
+.prose[lang="ur"] :is(p, ul, ol, blockquote) { margin-block-end: 0.7em; }
+.prose h2, .prose h3, .prose h4 { font-weight: 700; margin-block: 1.4em 0.5em; line-height: 1.3; }
+.prose[lang="ur"] :is(h2, h3, h4) { line-height: 2; font-weight: 400; }
+.prose h2 { font-size: 1.4em; }
+.prose h3 { font-size: 1.2em; }
+.prose ul { list-style: disc; padding-inline-start: 1.5em; }
+.prose ol { list-style: decimal; padding-inline-start: 1.5em; }
+.prose a { color: var(--accent); text-decoration: underline; text-underline-offset: 0.2em; }
+.prose[lang="ur"] a { text-underline-offset: 0.5em; }
+.prose blockquote { padding-inline-start: 1.2em; border-inline-start: 4px solid var(--nuqta); }
+.prose img { max-width: 100%; height: auto; }
+.prose pre { overflow-x: auto; background: var(--surface); padding: 1em; font-size: 0.85em; direction: ltr; text-align: left; }
+.prose hr { border: 0; text-align: center; }
+.prose hr::after { content: ""; display: inline-block; width: 0.6em; height: 0.6em; background: var(--nuqta); transform: rotate(45deg); }
+
+.nuqta { display: inline-block; width: 0.5em; height: 0.5em; background: currentColor; transform: rotate(45deg); flex: none; }
+
+/* Titles and looked-up words: the reading face of their own language. */
+.title { font-family: var(--latin); line-height: 1.2; }
+.title[lang="ur"] { font-family: var(--nastaliq); font-weight: 400; line-height: 1.95; }

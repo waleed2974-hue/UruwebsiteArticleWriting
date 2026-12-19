@@ -1,0 +1,14 @@
+@import "tailwindcss" source(none);
+@source "../../components/{ui,admin}/**/*.tsx";
+@source "./**/*.tsx";
+@import "../base.css";
+
+.field { width: 100%; min-height: 2.75rem; border: 1px solid var(--muted); border-radius: 0.25rem; background: var(--bg); padding: 0.5rem 0.75rem; }
+.panel { border: 1px solid var(--line); border-radius: 0.375rem; background: var(--bg); }
+.block-play { display: none; }
+.ProseMirror { min-height: 24rem; padding: 1rem; outline: none; }
+.ProseMirror p.is-editor-empty:first-child::before { content: attr(data-placeholder); color: var(--muted); float: inline-start; height: 0; pointer-events: none; }
+.ProseMirror img.ProseMirror-selectednode { outline: 3px solid var(--accent); }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 0.6rem 0.75rem; text-align: start; border-bottom: 1px solid var(--line); vertical-align: middle; }
+th { font-weight: 600; color: var(--muted); font-size: 0.875rem; }
