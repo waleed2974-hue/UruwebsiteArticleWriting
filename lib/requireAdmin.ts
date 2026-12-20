@@ -1,6 +1,7 @@
 import "server-only";
 import { redirect } from "next/navigation";
-import { auth, ownerEmail } from "./auth";
+import { auth } from "./auth";
+import { getOwner } from "./owner";
 
 export class Unauthorized extends Error {
   status = 401;
@@ -11,7 +12,7 @@ export class Unauthorized extends Error {
 
 async function valid() {
   const email = (await auth())?.user?.email?.toLowerCase();
-  return Boolean(email) && email === ownerEmail();
+  return Boolean(email) && email === (await getOwner())?.email;
 }
 
 /** First line of every admin Server Action and Route Handler. */

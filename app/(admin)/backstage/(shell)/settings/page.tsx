@@ -16,7 +16,7 @@ export default async function SettingsPage() {
       <ApiKeys
         status={await apiStatus()}
         fixed={[
-          { name: "Cloudflare Turnstile", use: "The robot check on comments and sign-in.", on: Boolean(process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY && process.env.TURNSTILE_SECRET_KEY) },
+          { name: "Cloudflare Turnstile", use: "The robot check. Optional for sign-in; visitors cannot comment without it.", on: Boolean(process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY && process.env.TURNSTILE_SECRET_KEY) },
           { name: "Upstash Redis", use: "Counts views and limits abuse. Without it, counts reset when the server restarts.", on: Boolean(redisClient()) },
           { name: "Cron secret", use: "Lets Vercel publish scheduled articles.", on: Boolean(process.env.CRON_SECRET) },
         ]}

@@ -1,6 +1,6 @@
 import { getToken } from "next-auth/jwt";
 import { NextResponse, type NextRequest } from "next/server";
-import { adminHost, SESSION_COOKIE, secureCookies } from "@/lib/session";
+import { adminHost, authSecret, SESSION_COOKIE, secureCookies } from "@/lib/session";
 
 const INTERNAL = "/backstage";
 const NOINDEX = "noindex, nofollow";
@@ -30,8 +30,8 @@ async function admin(req: NextRequest, host: string, pathname: string) {
   if (pathname.startsWith("/api/auth/")) return NextResponse.next({ headers });
   if (pathname.startsWith("/api/")) return new NextResponse(null, { status: 404, headers });
   // Convenience redirect only. Every page and action checks the session again itself.
-  const token = await getToken({ req, secret: process.env.AUTH_SECRET, cookieName: SESSION_COOKIE, secureCookie: secureCookies, salt: SESSION_COOKIE }).catch(() => null);
-  if (!token && pathname !== "/login") {
+  const token = await getToken({ req, secret: authSecret(), cookieName: SESSION_COOKIE, secureCookie: secureCookies, salt: SESSION_COOKIE }).catch(() => null);
+  if (!token && pathname !== "/login" && pathname !== "/setup") {
     const proto = req.headers.get("x-forwarded-proto")?.split(",")[0] ?? "http";
     return NextResponse.redirect(new URL("/login", `${proto}://${host}`), { headers });
   }

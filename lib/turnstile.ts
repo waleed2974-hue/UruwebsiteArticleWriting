@@ -1,5 +1,7 @@
 import "server-only";
 
+export const turnstileOn = () => Boolean(process.env.TURNSTILE_SECRET_KEY);
+
 /** Without keys the check is skipped, except in Vercel production where it fails closed. */
 export async function verifyTurnstile(token: string | null | undefined, ip: string): Promise<boolean> {
   const secret = process.env.TURNSTILE_SECRET_KEY;

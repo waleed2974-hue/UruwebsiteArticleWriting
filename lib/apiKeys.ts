@@ -3,6 +3,7 @@ import { createCipheriv, createDecipheriv, hkdfSync, randomBytes } from "node:cr
 import { eq } from "drizzle-orm";
 import { db, hasDb } from "./db";
 import { settings } from "./schema";
+import { authSecret } from "./session";
 import { setSetting } from "./settings";
 
 /** Values the owner can enter in the dashboard. Each falls back to the environment variable of the same name. */
@@ -19,7 +20,7 @@ export type ApiStatus = Record<ApiField, { from: "dashboard" | "environment" | "
 
 const ROW = "apiKeys";
 const cipherKey = () => {
-  const secret = process.env.AUTH_SECRET;
+  const secret = authSecret();
   if (!secret) throw new Error("AUTH_SECRET is not set");
   return Buffer.from(hkdfSync("sha256", secret, "", "api-keys", 32));
 };

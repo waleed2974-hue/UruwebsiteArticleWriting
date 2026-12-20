@@ -26,7 +26,11 @@ You need Node.js 22 or newer.
 
 Without other keys, everything works except machine translation, AI word explanations and image upload. Without Redis, view counts and rate limits are kept in memory and reset on restart.
 
-## 2. Make the password hash
+## 2. Choose the password
+
+The simplest way needs no variables: open the private setup link once (`/setup#…` on the dashboard address) and choose an email and password there. The hash is kept in the database. To make a new link, replace `SETUP_LINK_SHA256` in `lib/owner.ts` with the SHA-256 of a new random text; to start again, delete the `owner` row from `settings`.
+
+Values in the environment take priority over it. For Vercel, save a password of 12 characters or more as `ADMIN_PASSWORD`, with the type **Secret**. To keep only a hash instead, which is safer, set `ADMIN_PASSWORD_HASH`:
 
 ```
 npm run hash-password
@@ -49,7 +53,7 @@ Type a password of 12 characters or more. The script prints two versions:
 | `BLOB_READ_WRITE_TOKEN` (or in Settings) | Vercel project, Storage, Blob (public store) |
 | `AUTH_SECRET`, `CRON_SECRET`, `IP_HASH_SALT` | Make three different random values with `openssl rand -base64 32` |
 
-In production, sign-in and comments are refused until the Turnstile keys are set.
+For the dashboard, only `DATABASE_URL` and `ADMIN_HOST` are required, plus a sign-in (section 2). Without `AUTH_SECRET`, sessions are signed with a key made from `DATABASE_URL`. In production, comments are refused until the Turnstile keys are set; sign-in works without them, limited to five attempts in 15 minutes.
 
 Free AI tiers may use what you send to improve their models. Check the terms if you translate unpublished work.
 
