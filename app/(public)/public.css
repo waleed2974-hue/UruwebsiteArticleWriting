@@ -5,12 +5,17 @@
 
 /* One weight for Urdu: calligraphers mark importance by size, and the bold file is as large as the regular one. */
 /* Nastaliq letters are small for their point size and need taller lines, so Urdu has its own steps. */
-:lang(ur) { --text-sm: 1.0625rem; --text-sm--line-height: 1.9; --text-base: 1.1875rem; --text-base--line-height: 2; --text-lg: 1.375rem; --text-lg--line-height: 2; --text-xl: 1.5rem; --text-xl--line-height: 1.9; --text-2xl: 1.75rem; --text-2xl--line-height: 1.8; --font-weight-medium: 400; --font-weight-semibold: 400; --font-weight-bold: 400; }
-:lang(en) { --text-sm: 0.875rem; --text-sm--line-height: 1.43; --text-base: 1rem; --text-base--line-height: 1.5; --text-lg: 1.125rem; --text-lg--line-height: 1.55; --text-xl: 1.25rem; --text-xl--line-height: 1.4; --text-2xl: 1.5rem; --text-2xl--line-height: 1.33; --font-weight-medium: 500; --font-weight-semibold: 600; --font-weight-bold: 700; }
+:lang(ur) { --text-sm: calc(1.0625rem * var(--reader-scale, 1)); --text-sm--line-height: 1.9; --text-base: calc(1.1875rem * var(--reader-scale, 1)); --text-base--line-height: 2; --text-lg: calc(1.375rem * var(--reader-scale, 1)); --text-lg--line-height: 2; --text-xl: calc(1.5rem * var(--reader-scale, 1)); --text-xl--line-height: 1.9; --text-2xl: calc(1.75rem * var(--reader-scale, 1)); --text-2xl--line-height: 1.8; --font-weight-medium: 400; --font-weight-semibold: 400; --font-weight-bold: 400; }
+:lang(en) { --text-sm: calc(0.875rem * var(--reader-scale, 1)); --text-sm--line-height: 1.43; --text-base: calc(1rem * var(--reader-scale, 1)); --text-base--line-height: 1.5; --text-lg: calc(1.125rem * var(--reader-scale, 1)); --text-lg--line-height: 1.55; --text-xl: calc(1.25rem * var(--reader-scale, 1)); --text-xl--line-height: 1.4; --text-2xl: calc(1.5rem * var(--reader-scale, 1)); --text-2xl--line-height: 1.33; --font-weight-medium: 500; --font-weight-semibold: 600; --font-weight-bold: 700; }
 @layer base {
-  body:lang(ur), body [lang="ur"] { font-size: 1.1875rem; }
-  body:lang(ur) [lang="en"] { font-size: 1rem; }
+  body:lang(ur), body:lang(ur) main, body [lang="ur"] { font-size: calc(1.1875rem * var(--reader-scale, 1)); }
+  body:lang(en) main, body:lang(ur) [lang="en"] { font-size: calc(1rem * var(--reader-scale, 1)); }
 }
+
+/* Away from articles, the font size setting enlarges the page's own text in proportion to the article size it would give (22 and 19
+   are the defaults in settings-store.ts). Small print stops shrinking at three quarters. Menus and the settings panel keep their size. */
+html:lang(ur) main:not(:has([data-article])) { --reader-scale: max(0.75, var(--reader-px, 22) / 22); }
+html:lang(en) main:not(:has([data-article])) { --reader-scale: max(0.75, var(--reader-px, 19) / 19); }
 
 html[data-theme="sepia"] { --bg: #f2e6cc; --surface: #e7d7b5; --ink: #35260f; --muted: #5f4b2b; --accent: #7a3410; --line: #c9b48a; --mark: #f5c45e; --on-mark: #35260f; --hero: #5a3417; --nuqta: #9a6400; }
 html[data-theme="dark"] { --bg: #141b2d; --surface: #202b44; --ink: #e6ebf5; --muted: #aebad1; --accent: #a5bffc; --on-accent: #141b2d; --line: #445273; --mark: #6b5200; --on-mark: #ffffff; --hero: #1d316b; --nuqta: #f2b632; --danger: #ff9aa5; color-scheme: dark; }

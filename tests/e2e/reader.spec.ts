@@ -93,6 +93,25 @@ test("font size slider, buttons and shortcut change the text and survive a reloa
   expect(await fontSize(page)).toBe(16);
 });
 
+test("font size also changes the home page, in both languages", async ({ page }) => {
+  for (const [path, size] of [["/en", 19], ["/ur", 22]] as const) {
+    await page.goto(path);
+    await page.evaluate(() => localStorage.removeItem("reader-settings"));
+    await page.reload();
+    const px = (s: string) => page.locator(s).first().evaluate((e) => parseFloat(getComputedStyle(e).fontSize));
+    const parts = ["main article h3", "main article h3 + p", "main nav a"];
+    const before = await Promise.all(parts.map(px));
+    const menu = await px("header .title");
+    await page.locator("header button[aria-haspopup=dialog]").click();
+    await page.getByRole("slider").focus();
+    await page.keyboard.press("End");
+    for (const [i, s] of parts.entries()) expect(await px(s)).toBeCloseTo((before[i]! * 40) / size, 0);
+    expect(await px("header .title")).toBe(menu);
+    await page.keyboard.press("Home");
+    for (const [i, s] of parts.entries()) expect(await px(s)).toBeLessThan(before[i]!);
+  }
+});
+
 test("every reading setting applies, persists before first paint, and resets", async ({ page }) => {
   await page.goto(`/en/articles/${TEA}`);
   await openSettings(page);
