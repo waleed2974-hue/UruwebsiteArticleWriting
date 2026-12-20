@@ -12,6 +12,7 @@
     "dev": "next dev",
     "prebuild": "npm run assets",
     "build": "next build",
+    "vercel-build": "node scripts/migrate-on-deploy.mjs && npm run build",
     "start": "next start",
     "analyze": "npm run assets && cross-env ANALYZE=true next build",
     "lint": "eslint . --max-warnings=0",

@@ -57,7 +57,7 @@ Free AI tiers may use what you send to improve their models. Check the terms if 
 
 1. Create the project (`vercel`), then add the storage above.
 2. Add every variable from `.env.example`. Set `ADMIN_HOST` to `admin.yourdomain.com` and `NEXT_PUBLIC_SITE_URL` to `https://yourdomain.com`.
-3. Create the tables **before** the first deployment, because the build reads articles: with the production `DATABASE_URL` in `.env.local`, run `npm run db:migrate`.
+3. The tables are created and updated by each production deployment (`vercel-build` in `package.json`), so connect the database before you deploy.
 4. Under Settings, Domains, add both `yourdomain.com` and `admin.yourdomain.com` to the **same** project.
 5. Deploy: `vercel --prod`
 
