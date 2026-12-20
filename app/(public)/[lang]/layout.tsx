@@ -11,7 +11,6 @@ import { themeScript } from "@/components/reader/themeScript";
 import { dirOf, getMessages, isLang, LANGS } from "@/lib/i18n";
 import { adsenseClient, getSettings } from "@/lib/settings";
 import { SITE_URL } from "@/lib/site";
-import urduFont from "@/lib/urduFont.json";
 import "../public.css";
 
 type Props = { children: ReactNode; params: Promise<{ lang: string }> };
@@ -36,8 +35,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-const JAMEEL = "/fonts/JameelNooriNastaleeq.woff2";
-
 export default async function Layout({ children, params }: Props) {
   const { lang } = await params;
   if (!isLang(lang)) notFound();
@@ -47,12 +44,11 @@ export default async function Layout({ children, params }: Props) {
   const s = await getSettings();
   const client = adsenseClient(s);
   const adsOn = process.env.NEXT_PUBLIC_ADS_ENABLED === "true" && client;
-  const font = lang === "en" ? "/fonts/Literata.woff2" : urduFont.hasJameel ? JAMEEL : "/fonts/NotoNastaliqUrdu.woff2";
+  const font = lang === "en" ? "/fonts/Literata.woff2" : "/fonts/NotoNastaliqUrdu.woff2";
   return (
     <html lang={lang} dir={dirOf(lang)} suppressHydrationWarning>
       <head>
         <link rel="preload" href={font} as="font" type="font/woff2" crossOrigin="anonymous" />
-        {urduFont.hasJameel && <style>{`@font-face{font-family:"Jameel Noori Nastaleeq";src:url("${JAMEEL}") format("woff2");font-display:swap}`}</style>}
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body className="flex flex-col">

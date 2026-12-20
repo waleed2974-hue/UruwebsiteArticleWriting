@@ -28,9 +28,6 @@ const ttf = { "Literata.ttf": `${m}@fontsource-variable/literata/files/literata-
 for (const [name, from] of Object.entries(ttf)) {
   if (!existsSync(`assets/fonts/${name}`)) writeFileSync(`assets/fonts/${name}`, await wawoff2.decompress(readFileSync(from)));
 }
-const hasJameel = existsSync("public/fonts/JameelNooriNastaleeq.woff2");
-writeFileSync("lib/urduFont.json", JSON.stringify({ hasJameel }) + "\n");
-console.log(hasJameel ? "Urdu font: Jameel Noori Nastaleeq" : "Urdu font: Noto Nastaliq Urdu (public/fonts/JameelNooriNastaleeq.woff2 not supplied)");
 
 const client = /^ca-(pub-\d+)$/.exec(process.env.NEXT_PUBLIC_ADSENSE_CLIENT ?? "")?.[1];
 writeFileSync("public/ads.txt", client ? `google.com, ${client}, DIRECT, f08c47fec0942fa0\n` : "# Set NEXT_PUBLIC_ADSENSE_CLIENT and rebuild to publish the AdSense line.\n");

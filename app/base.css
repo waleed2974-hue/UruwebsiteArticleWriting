@@ -1,7 +1,9 @@
 @font-face { font-family: "Literata"; src: url("/fonts/Literata.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
 @font-face { font-family: "Literata"; src: url("/fonts/Literata-Italic.woff2") format("woff2"); font-weight: 200 900; font-style: italic; font-display: swap; }
 @font-face { font-family: "Inter"; src: url("/fonts/Inter.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
-@font-face { font-family: "Noto Nastaliq Urdu"; src: url("/fonts/NotoNastaliqUrdu-Full.woff2") format("woff2"); font-weight: 400 700; font-display: swap; unicode-range: U+0750-077F, U+0870-088E, U+0890-0891, U+0898-08FF, U+204F, U+2E41, U+FB50-FDEF, U+FE70-FEFC; }
+/* Browsers combine files by unicode-range only when their weights match exactly, so the full font is declared once for each weight. */
+@font-face { font-family: "Noto Nastaliq Urdu"; src: url("/fonts/NotoNastaliqUrdu-Full.woff2") format("woff2"); font-weight: 400; font-display: swap; unicode-range: U+0750-077F, U+0870-088E, U+0890-0891, U+0898-08FF, U+204F, U+2E41, U+FB50-FDEF, U+FE70-FEFC; }
+@font-face { font-family: "Noto Nastaliq Urdu"; src: url("/fonts/NotoNastaliqUrdu-Full.woff2") format("woff2"); font-weight: 700; font-display: swap; unicode-range: U+0750-077F, U+0870-088E, U+0890-0891, U+0898-08FF, U+204F, U+2E41, U+FB50-FDEF, U+FE70-FEFC; }
 @font-face { font-family: "Noto Nastaliq Urdu"; src: url("/fonts/NotoNastaliqUrdu.woff2") format("woff2"); font-weight: 400; font-display: swap; unicode-range: U+0600-06FF, U+200C-200F, U+2010-2011, U+FDF0-FDFD; }
 @font-face { font-family: "Noto Nastaliq Urdu"; src: url("/fonts/NotoNastaliqUrdu-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; unicode-range: U+0600-06FF, U+200C-200F, U+2010-2011, U+FDF0-FDFD; }
 /* System fonts scaled to the size of the web fonts, so text does not move when those arrive. */
@@ -30,8 +32,8 @@
   --bg: #fbfcfd; --surface: #eaf0f5; --ink: #17213a; --muted: #4b5772; --accent: #1b3f9c; --on-accent: #ffffff;
   --line: #c3cedb; --mark: #ffe08a; --on-mark: #17213a; --hero: #1b3a8c; --hero-ink: #ffffff; --nuqta: #c98a00; --hero-nuqta: #f2b632; --danger: #a81c2d;
   --latin: "Literata", "Literata Fallback", Georgia, serif;
-  --nastaliq: "Jameel Noori Nastaleeq", "Noto Nastaliq Urdu", "Literata", "Literata Fallback", serif;
-  --ui-font: "Inter", "Jameel Noori Nastaleeq", "Noto Nastaliq Urdu", "Inter Fallback", system-ui, sans-serif;
+  --nastaliq: "Noto Nastaliq Urdu", "Literata", "Literata Fallback", serif;
+  --ui-font: "Inter", "Noto Nastaliq Urdu", "Inter Fallback", system-ui, sans-serif;
   --read-font: var(--latin);
   color-scheme: light;
 }

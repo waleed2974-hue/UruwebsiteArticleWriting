@@ -11,6 +11,8 @@ test("the language toggle swaps text and direction, keeping settings and place",
   await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("شام کی چائے اور پرانی کتابیں");
   expect(await page.locator(".prose").evaluate((e) => getComputedStyle(e).fontFamily)).toContain("Nastal");
+  // The name alone is not enough: the file with the everyday Urdu letters must be the one the browser picks.
+  for (const weight of [400, 700]) expect(await page.evaluate((w) => document.fonts.load(`${w} 20px "Noto Nastaliq Urdu"`, "\u0627\u0631\u062f\u0648").then((f) => f.length), weight)).toBe(1);
   await page.evaluate(() => localStorage.setItem("reader-settings", JSON.stringify({ theme: "dark" })));
   await page.reload();
   await page.locator('[data-block="5"]').evaluate((e) => scrollTo(0, e.getBoundingClientRect().top + scrollY - 96));

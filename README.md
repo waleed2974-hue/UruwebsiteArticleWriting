@@ -72,15 +72,7 @@ Free AI tiers may use what you send to improve their models. Check the terms if 
 5. **Move the project to Vercel Pro.** Hobby is for non-commercial use, and Vercel counts ads as commercial.
 6. Set `NEXT_PUBLIC_ADS_ENABLED=true` and redeploy.
 
-## 6. Add the Jameel Noori Nastaleeq font
-
-The font is not included, because its licence does not clearly allow embedding on websites. Until you add it, the site uses Noto Nastaliq Urdu. Readers who have Jameel Noori Nastaleeq installed already see it.
-
-1. Confirm that you have the right to embed it on a website.
-2. Convert it to WOFF2 and save it as `public/fonts/JameelNooriNastaleeq.woff2`.
-3. Rebuild. The build says which font it is using.
-
-## 7. Publish every day
+## 6. Publish every day
 
 1. Dashboard, **Write an article**. Choose the original language, then write. Drafts save themselves every 10 seconds.
 2. Press **Translate now**. The other language opens in its own tab.
