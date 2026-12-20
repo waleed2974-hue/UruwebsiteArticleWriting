@@ -29,7 +29,8 @@ const run = (args, e = env) =>
 async function suite(name, e) {
   await run(["scripts/prepare-assets.mjs"], e);
   await run([bin.next, "build"], e);
-  const server = spawn(process.execPath, [bin.next, "start", "-p", String(PORT)], { env: { ...e, NODE_OPTIONS: `--import=${pathToFileURL("tests/e2e/mock-fetch.mjs")}` }, stdio: ["ignore", "inherit", "inherit"] });
+  // Vercel's functions cannot require() an ES module, so the tested server may not either.
+  const server = spawn(process.execPath, [bin.next, "start", "-p", String(PORT)], { env: { ...e, NODE_OPTIONS: `--no-experimental-require-module --import=${pathToFileURL("tests/e2e/mock-fetch.mjs")}` }, stdio: ["ignore", "inherit", "inherit"] });
   try {
     for (let i = 0; ; i++) {
       if (await fetch(`http://localhost:${PORT}/robots.txt`).then((r) => r.ok, () => false)) break;

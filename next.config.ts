@@ -23,7 +23,7 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   // The browser tests build into their own folder, so they never disturb a site that is running from .next.
   distDir: process.env.NEXT_DIST_DIR || ".next",
-  serverExternalPackages: ["isomorphic-dompurify", "jsdom", "sharp", "pg"],
+  serverExternalPackages: ["dompurify", "jsdom", "sharp", "pg"],
   outputFileTracingIncludes: { "/**/opengraph-image": ["./assets/fonts/*"] },
   allowedDevOrigins: ["admin.localhost"],
   images: {

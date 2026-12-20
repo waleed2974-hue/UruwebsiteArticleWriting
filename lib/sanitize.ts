@@ -1,4 +1,8 @@
-import DOMPurify from "isomorphic-dompurify";
+import createDOMPurify from "dompurify";
+import { JSDOM } from "jsdom";
+
+// jsdom stays at 26: newer ones load ES modules with require(), which Vercel's functions refuse.
+const DOMPurify = createDOMPurify(new JSDOM("").window);
 
 const ALLOWED_TAGS = ["p", "br", "h2", "h3", "h4", "strong", "b", "em", "i", "u", "s", "a", "ul", "ol", "li", "blockquote", "code", "pre", "hr", "img", "figure", "figcaption", "span", "sub", "sup"];
 const ALLOWED_ATTR = ["href", "src", "alt", "title", "width", "height", "dir", "lang", "style", "start"];
